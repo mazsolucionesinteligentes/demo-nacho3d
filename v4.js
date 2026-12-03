@@ -1,6 +1,6 @@
-// v4 · pulida: Capi (la mascota) camina por el mapa de niveles a medida que bajás; cada nivel se "prende" al llegar.
+// v4 · pulida: el Dino (la mascota) camina por el mapa de niveles a medida que bajás; cada nivel se "prende" al llegar.
 // Los cuadros de la caminata avanzan con el scroll (si no scrolleás, se queda quieto). Mira hacia donde va.
-// Al llegar al nivel 3 festeja. Con "reducir movimiento": todo prendido y Capi quieto en la meta.
+// Al llegar al nivel 3 festeja. Con "reducir movimiento": todo prendido y el Dino quieto en la meta.
 {
 const mapa = document.querySelector("[data-mapa]");
 if (mapa) {

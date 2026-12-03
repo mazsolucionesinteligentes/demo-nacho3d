@@ -6,9 +6,9 @@
   background: repeating-linear-gradient(90deg, var(--borde) 0 12px, transparent 12px 20px) }
 .mapa-relleno { position: absolute; inset: 0 auto 0 0; width: calc(var(--m) * 100%);
   background: repeating-linear-gradient(90deg, var(--rosa) 0 12px, #ff8cc4 12px 20px); box-shadow: 0 0 12px rgba(255, 94, 168, .55) }
-/* Capi: tira de 6 cuadros de 19×24 px mostrada a 3x; --f = cuadro (lo pone v4.js según el scroll) */
-.mapa-heroe { position: absolute; top: -70px; left: calc(16.66% + var(--m) * 66.66%); width: 57px; height: 72px; translate: -50% 0; --f: 4;
-  background: url(comun/img/capi.png) calc(var(--f) * -57px) 0 / 342px 72px no-repeat; image-rendering: pixelated;
+/* Dino (mascota propia): tira de 6 cuadros de 24×26 px mostrada a 3x; --f = cuadro (lo pone v4.js según el scroll) */
+.mapa-heroe { position: absolute; top: -40px; left: calc(16.66% + var(--m) * 66.66%); width: 72px; height: 78px; translate: -50% 0; --f: 4;
+  background: url(comun/img/dino.png) calc(var(--f) * -72px) 0 / 432px 78px no-repeat; image-rendering: pixelated;
   filter: drop-shadow(0 0 1px #f1eeff) drop-shadow(3px 3px 0 rgba(13, 11, 31, .8)); z-index: 2 }
 .mapa-heroe.izq { scale: -1 1 }
 .mapa.llego .mapa-heroe { animation: festejo .5s steps(3) }
@@ -31,8 +31,8 @@
     background: repeating-linear-gradient(180deg, var(--borde) 0 12px, transparent 12px 20px) }
   .mapa-relleno { inset: 0 0 auto 0; width: auto; height: calc(var(--m) * 100%);
     background: repeating-linear-gradient(180deg, var(--rosa) 0 12px, #ff8cc4 12px 20px) }
-  .mapa-heroe { left: 66px; top: calc(var(--m) * (100% - 150px)); translate: 0 0; width: 38px; height: 48px;
-    background-size: 228px 48px; background-position: calc(var(--f) * -38px) 0 }
+  .mapa-heroe { left: 62px; top: calc(var(--m) * (100% - 150px)); translate: 0 0; width: 48px; height: 52px;
+    background-size: 288px 52px; background-position: calc(var(--f) * -48px) 0 }
   .mapa-niveles { padding-left: 0 }
   .nivel { column-gap: 58px }
   .mapa.llego .mapa-heroe { animation: festejo-v .5s steps(3) }

@@ -7,7 +7,7 @@ html,body{margin:0;min-height:100%}
 body{min-height:100vh;display:grid;place-items:center;color:var(--texto);font:400 18px/1.5 Brico,system-ui,sans-serif;
   background:radial-gradient(ellipse 50% 45% at 50% 45%,rgba(90,47,166,.5),rgba(20,17,43,0) 70%),url(/demo-nacho3d/comun/img/fondo-catalogo.png) center/480px 480px,var(--fondo);image-rendering:pixelated}
 .go{text-align:center;padding:40px 24px;display:grid;justify-items:center;image-rendering:auto}
-.go-heroe{width:76px;height:96px;image-rendering:pixelated;rotate:90deg;margin:0 0 6px;filter:grayscale(.5) drop-shadow(4px 4px 0 #0d0b1f);opacity:.9}
+.go-heroe{width:96px;height:104px;image-rendering:pixelated;rotate:180deg;margin:0 0 6px;filter:grayscale(.5) drop-shadow(4px 4px 0 #0d0b1f);opacity:.9}
 .go-etq{font:700 14px Mono,monospace;color:var(--cian);margin:0 0 6px}
 .go-tit{font:900 clamp(64px,13vw,150px)/.9 Doto,monospace;text-transform:uppercase;margin:0;color:var(--rosa);text-shadow:7px 7px 0 #0d0b1f;animation:glitch 4s steps(1) infinite}
 @keyframes glitch{93%{text-shadow:-5px 0 var(--cian),5px 0 var(--amarillo),7px 7px 0 #0d0b1f;translate:3px 0}95%{text-shadow:5px 0 var(--cian),-5px 0 var(--amarillo),7px 7px 0 #0d0b1f;translate:-3px 0}97%,100%{text-shadow:7px 7px 0 #0d0b1f;translate:0 0}}
