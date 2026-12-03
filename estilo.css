@@ -1,6 +1,6 @@
-@font-face{font-family:Doto;src:url(comun/fuentes/doto-latin-wght-normal.woff2?v=1796268365) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Brico;src:url(comun/fuentes/bricolage-grotesque-latin-standard-normal.woff2?v=1796268365) format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:Mono;src:url(comun/fuentes/jetbrains-mono-latin-wght-normal.woff2?v=1796268365) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:Doto;src:url(comun/fuentes/doto-latin-wght-normal.woff2?v=1796270342) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Brico;src:url(comun/fuentes/bricolage-grotesque-latin-standard-normal.woff2?v=1796270342) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Mono;src:url(comun/fuentes/jetbrains-mono-latin-wght-normal.woff2?v=1796270342) format("woff2");font-weight:100 800;font-display:swap}
 :root{--fondo:#14112b;--panel:#1f1a42;--borde:#3a3170;--texto:#f1eeff;--suave:#b8b2e0;--rosa:#ff5ea8;--cian:#3df5ff;--amarillo:#ffc93c;--verde:#2fbf71}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -308,3 +308,8 @@ section,footer{scroll-margin-top:96px}
 /* ===== v7: catálogo armónico (todas las imágenes en lienzo 64x64) ===== */
 .card-foto .foto-real.arte{width:74%;height:74%;object-fit:contain;image-rendering:pixelated}
 .ficha-foto .foto-real.arte{width:min(300px,70vw);height:min(300px,70vw);object-fit:contain}
+
+/* ===== v8: foto real en la ficha (sin recortar la figura ni encimar la nota) ===== */
+.ficha-foto.con-foto{padding:0 0 12px;gap:10px}
+.ficha-foto.con-foto .foto-real{object-position:top}
+@media (max-width:820px){.ficha-foto.con-foto{max-height:none}.ficha-foto.con-foto .foto-real{height:min(380px,90vw);object-fit:contain}}

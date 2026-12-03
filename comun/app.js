@@ -5,6 +5,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; };
 const wa = (texto) => `https://wa.me/${MARCA.whatsapp}?text=${encodeURIComponent(texto)}`;
 const imagen = (p, clase) => {
+  if (p.foto) { const i = document.createElement("img"); i.src = p.foto; i.alt = p.nombre; i.loading = "lazy"; i.className = clase; return i; }
   if (p.arte) { const i = document.createElement("img"); i.src = p.arte; i.alt = p.nombre; i.loading = "lazy"; i.className = clase + " arte"; return i; }
   if (!p.foto) return sprite(p.sprite);
   const i = document.createElement("img"); i.src = p.foto; i.alt = p.nombre; i.loading = "lazy"; i.className = clase; return i;
@@ -57,7 +58,7 @@ function abrirFicha(p) {
   const caja = $(".ficha-caja", ficha); caja.replaceChildren();
   const cerrar = el("button", "ficha-cerrar", "✕"); cerrar.type = "button"; cerrar.setAttribute("aria-label", "Cerrar"); cerrar.addEventListener("click", () => ficha.close());
   const foto = el("div", "ficha-foto" + (p.foto ? " con-foto" : "")); foto.appendChild(imagen(p, "foto-real"));
-  if (p.foto) foto.appendChild(el("p", "ficha-nota", "Foto de referencia"));
+  if (p.foto) foto.appendChild(el("p", "ficha-nota", "Foto de referencia" + (p.credito ? " · " + p.credito.replace(/^Foto: /, "") : "")));
   const info = el("div", "ficha-info");
   info.appendChild(el("span", "badge " + p.stock, p.stock === "listo" ? "Listo para entregar" : "Se imprime a pedido"));
   info.appendChild(el("h3", "ficha-nombre", p.nombre));
