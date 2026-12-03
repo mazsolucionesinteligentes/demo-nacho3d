@@ -1,6 +1,6 @@
-@font-face{font-family:Doto;src:url(comun/fuentes/doto-latin-wght-normal.woff2?v=1796276185) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Brico;src:url(comun/fuentes/bricolage-grotesque-latin-standard-normal.woff2?v=1796276185) format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:Mono;src:url(comun/fuentes/jetbrains-mono-latin-wght-normal.woff2?v=1796276185) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:Doto;src:url(comun/fuentes/doto-latin-wght-normal.woff2?v=1796276235) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Brico;src:url(comun/fuentes/bricolage-grotesque-latin-standard-normal.woff2?v=1796276235) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Mono;src:url(comun/fuentes/jetbrains-mono-latin-wght-normal.woff2?v=1796276235) format("woff2");font-weight:100 800;font-display:swap}
 :root{--fondo:#14112b;--panel:#1f1a42;--borde:#3a3170;--texto:#f1eeff;--suave:#b8b2e0;--rosa:#ff5ea8;--cian:#3df5ff;--amarillo:#ffc93c;--verde:#2fbf71}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
