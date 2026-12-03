@@ -9,23 +9,24 @@
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("preserveAspectRatio", "xMidYMax slice");
     svg.setAttribute("shape-rendering", "crispEdges"); svg.setAttribute("aria-hidden", "true"); svg.classList.add("av-fondo");
     const r = (x, y, w, h, c, cls) => { const e = document.createElementNS(NS, "rect"); e.setAttribute("x", x); e.setAttribute("y", y); e.setAttribute("width", w); e.setAttribute("height", h); e.setAttribute("fill", c); if (cls) e.setAttribute("class", cls); svg.appendChild(e); };
-    ["#4a6cf7", "#5b7cf8", "#7390f9", "#93a6f7", "#b9b8f0", "#e5c0e0", "#ffd0c8"].forEach((c, i) => r(0, i * 5, W, 6, c));
-    r(0, 35, W, 21, "#ffd9c4");
-    r(30, 6, 5, 5, "#fff3c4"); r(29, 7, 1, 3, "#fff3c4"); r(35, 7, 1, 3, "#fff3c4");
-    [[14, 8], [70, 4], [128, 10], [168, 5]].forEach(([x, y], i) => { const g = "nube" + (i % 2); r(x + 2, y, 10, 2, "#fff", g); r(x, y + 2, 16, 3, "#fff", g); r(x + 4, y + 5, 9, 1, "#e3efff", g); });
-    const sierra = (base, alto, paso, color, fase) => { for (let x = 0; x < W; x++) { const h = Math.round(alto * (0.5 + 0.5 * Math.sin((x + fase) / paso))); r(x, base - h, 1, h + 30, color); } };
-    sierra(44, 14, 13, "#9b8fd6", 10); sierra(48, 12, 9, "#7fc96a", 4); sierra(53, 7, 6, "#4fae45", 40);
-    // castillo lejano genérico (bajo, para no chocar con el marcador)
-    r(156, 38, 14, 12, "#a9b4d6"); r(153, 34, 5, 16, "#97a3c9"); r(168, 34, 5, 16, "#97a3c9");
-    [153, 156, 168, 171].forEach((x) => r(x, 32, 2, 2, "#97a3c9")); r(161, 43, 4, 7, "#5b6280"); r(155, 29, 1, 5, "#5b6280"); r(156, 29, 3, 2, "#e63946");
+    const o = (x, y, w, h, c, op) => { r(x, y, w, h, c); svg.lastChild.setAttribute("fill-opacity", op); };
+    // bosque mágico: cielo verde azulado, rayos de luz, árboles en 3 planos
+    ["#0e2f3a", "#123a44", "#17474f", "#1d555a", "#246466", "#2c7471", "#36857b", "#3f9282"].forEach((c, i) => r(0, i * 7, W, 8, c));
+    for (let k = 0; k < 5; k++) { const bx = 30 + k * 34; for (let y = 0; y < 50; y += 2) o(bx + y * 0.45, y, 6, 2, "#fff6c8", 0.07); }
+    let sd = 11; const rn = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
+    const arbol = (x, w, top, tronco, copa, h) => { r(x, top, w, 60, tronco); for (let k = 0; k < 4; k++) r(x - 6 + Math.floor(rn() * 4), top - 6 - k * 4, w + 12 - k * 2, 6, copa); };
+    for (let k = 0; k < 14; k++) arbol(Math.floor(rn() * W), 2 + Math.floor(rn() * 2), 8 + Math.floor(rn() * 10), "#143f42", "#1a4f4c");
+    for (let k = 0; k < 7; k++) arbol(Math.floor(rn() * W), 4 + Math.floor(rn() * 3), 6 + Math.floor(rn() * 8), "#0c2a2e", "#123b38");
+    r(0, 48, W, 8, "#2b6e4a"); for (let x = 0; x < W; x += 3) r(x, 46 + Math.floor(rn() * 2), 2, 3, "#358a55");
     sec.prepend(svg);
 
-    const heroe = sec.querySelector(".av-heroe"); heroe.appendChild(sprite("heroe2", "av-sprite"));
+    const heroe = sec.querySelector(".av-heroe"); heroe.appendChild(sprite("elfo", "av-sprite"));
     sec.querySelector(".av-cofre").appendChild(sprite("cofre", "av-cofre-s"));
-    sec.querySelectorAll(".av-pino").forEach((p) => p.appendChild(sprite("arbolito", "av-pino-s")));
+    sec.querySelectorAll(".av-pino").forEach((p) => { p.appendChild(sprite("hongo", "av-pino-s")); p.appendChild(sprite("hongo", "av-pino-s chico")); });
+    for (let k = 0; k < 22; k++) { const l = document.createElement("span"); l.className = "luciernaga"; l.style.setProperty("--x", Math.random() * 100 + "%"); l.style.setProperty("--y", 8 + Math.random() * 70 + "%"); l.style.setProperty("--d", -Math.random() * 4 + "s"); sec.querySelector(".av-items").appendChild(l); }
     const vidas = sec.querySelector(".av-vidas"); for (let i = 0; i < 3; i++) vidas.appendChild(sprite("vida", "av-mini"));
         const items = sec.querySelector(".av-items");
-    [["moneda", 4, 18], ["gema", 12, 40], ["estrella", 22, 12], ["vida", 46, 14], ["pocion", 30, 30], ["moneda", 94, 14], ["gema", 96, 60], ["estrella", 52, 34]]
+    [["gema", 6, 22], ["moneda", 20, 12], ["pocion", 34, 30], ["vida", 50, 14], ["gema", 95, 50], ["moneda", 92, 12]]
       .forEach(([n, x, y], i) => { const s = document.createElement("span"); s.className = "av-item"; s.style.setProperty("--x", x + "%"); s.style.setProperty("--y", y + "%"); s.style.setProperty("--d", (i * 0.35) + "s"); s.appendChild(sprite(n, "av-mini")); items.appendChild(s); });
   }
 }
