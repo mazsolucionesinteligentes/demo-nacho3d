@@ -147,12 +147,15 @@ p, dd, li { text-wrap: pretty }
 .v3 .resenas { padding-top: 100px }
 @media (max-width: 820px) {
   .imprimiendo { height: 165svh }
-  .imp-sticky { top: 60px; height: calc(100svh - 60px); grid-template-columns: 1fr; align-content: center; gap: 18px; text-align: center }
+  .imp-sticky { top: 60px; height: calc(100svh - 60px); grid-template-columns: 1fr; align-content: start; gap: 14px; padding-top: 18px; text-align: center }
+  .imprimiendo .banner-btns { flex-wrap: nowrap; justify-content: center; gap: 10px }
+  .imprimiendo .banner-btns .btn { padding-left: 16px; padding-right: 16px; white-space: nowrap }
   .imp-texto { justify-items: center }
   .imprimiendo h1 { font-size: 40px }
   .imprimiendo .banner-sub { font-size: 16px; margin: 12px auto 16px }
   .imprimiendo .confianza { display: none }
-  .imp-maquina { width: min(100%, 40svh) }
+  .imp-maquina { width: min(100%, 36svh) }
+  .v3 .header .logo { white-space: nowrap; font-size: clamp(20px, 6.5vw, 28px) }
   .imp-marco { padding: 14px 14px 0 }
   .imp-estado { font-size: 12px; margin-top: 10px }
   .imp-pista { top: calc(100svh - 50px) }
