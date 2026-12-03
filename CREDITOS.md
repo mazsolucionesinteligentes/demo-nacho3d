@@ -11,3 +11,4 @@
 - **Miniaturas de rol (carrusel)**: "Beastlord", "River Troll" y "Arachnarok Spider" de Tobias Bomm (Flickr, CC BY 2.0); "my other hobby ii" de Laenulfean (Flickr, CC BY-SA 2.0); "Ice Elemental family" de Benimoto (Flickr, CC BY 2.0). Recortadas cuadradas. Los modelos de Tobias Bomm son de Warhammer (Games Workshop): reemplazar por fotos propias antes de la web real.
 - **Figuras anime**: imagen de referencia que pasó Matías (Itachi, Naruto; autor desconocido). Solo demo: reemplazar.
 - **Criaturas**: imagen que pasó Matías. Confirmar origen antes de la web real.
+- **Llaveros**: imagen que pasó Matías (Pokémon, Nintendo/The Pokémon Company; autor desconocido). Solo demo: reemplazar.
