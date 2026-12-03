@@ -56,7 +56,7 @@ if (tiene("tilt") && !quieto && matchMedia("(hover: hover) and (pointer: fine)")
 // 5) imprimir (v3): la pieza del hero se imprime capa por capa mientras bajás
 const imp = document.querySelector(".imprimiendo");
 if (tiene("imprimir") && imp) {
-  const CAPAS = 120, PASADAS = 10, pct = imp.querySelector("[data-pct]"), capa = imp.querySelector("[data-capa]");
+  const CAPAS = 50, PASADAS = 10, pct = imp.querySelector("[data-pct]"), capa = imp.querySelector("[data-capa]");
   let pendiente = false;
   const medir = () => {
     pendiente = false;
