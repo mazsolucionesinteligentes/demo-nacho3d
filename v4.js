@@ -1,6 +1,6 @@
-// v4 · pulida: el karting recorre por el mapa de niveles a medida que bajás; cada nivel se "prende" al llegar.
+// v4 · pulida: el karting recorre el mapa de niveles a medida que bajás; cada nivel se "prende" al llegar.
 // Avanza solo con el scroll (si no scrolleás, se queda quieto). Mira hacia donde va.
-// Al llegar al nivel 3 festeja. Con "reducir movimiento": todo prendido y el Dino quieto en la meta.
+// Pasa el nivel 3, cruza la línea de llegada y flamea el banderín. Con "reducir movimiento": todo prendido y el karting en la meta.
 {
 const mapa = document.querySelector("[data-mapa]");
 if (mapa) {
@@ -16,7 +16,12 @@ if (mapa) {
     let m = quieto ? 1 : (vh * .85 - r.top) / (r.height + vh * .3);
     m = Math.min(1, Math.max(0, m));
     mapa.style.setProperty("--m", m.toFixed(4));
-    niveles.forEach((n, i) => n.classList.toggle("on", m >= i / (niveles.length - 1) - .02));
+    // cada nivel se prende cuando el karting pasa por su número (sirve en compu, horizontal, y en celu, vertical)
+    const k = capi.getBoundingClientRect(), vertical = innerWidth <= 820;
+    niveles.forEach((n) => {
+      const c = n.querySelector(".nodo").getBoundingClientRect();
+      n.classList.toggle("on", quieto || (vertical ? k.top + k.height / 2 >= c.top : k.left + k.width / 2 >= c.left + c.width / 2 - 4));
+    });
 
     const dy = scrollY - ultimoY; ultimoY = scrollY;
     if (m >= .98) {                                         // llegó: festeja una vez

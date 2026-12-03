@@ -4,17 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self' https://wa.me mailto:; base-uri 'none'">
+<link rel="icon" type="image/png" href="comun/img/favicon.png">
+<link rel="apple-touch-icon" href="comun/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nacho 3D">
+<meta property="og:title" content="Nacho 3D · Tu personaje, capa por capa">
+<meta property="og:description" content="Figuras, miniaturas de rol y regalos gamer y anime impresos en 3D. Del catálogo o a tu medida.">
+<meta property="og:image" content="https://mazsoluciones.com.ar/demo-nacho3d/comun/img/og-nacho.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Una criatura impresa en 3D saliendo de la impresora, con el texto Tu personaje, capa por capa">
+<meta property="og:url" content="https://mazsoluciones.com.ar/demo-nacho3d/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Nacho 3D · Impresiones 3D gamer, anime y a pedido</title>
 <meta name="description" content="Figuras, llaveros, decoración y regalos impresos en 3D. Del catálogo o a pedido, con ficha técnica y precio por tamaño.">
-<link rel="stylesheet" href="estilo.css?v=1796278222">
-<link rel="stylesheet" href="fx.css?v=1796278222">
-<link rel="preload" href="comun/fuentes/doto-latin-wght-normal.woff2?v=1796278222" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="comun/fuentes/bricolage-grotesque-latin-standard-normal.woff2?v=1796278222" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="comun/fuentes/jetbrains-mono-latin-wght-normal.woff2?v=1796278222" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=1796278694">
+<link rel="stylesheet" href="fx.css?v=1796278694">
+<link rel="stylesheet" href="v4.css?v=1796278694">
+<link rel="preload" href="comun/fuentes/doto-latin-wght-normal.woff2?v=1796278694" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="comun/fuentes/bricolage-grotesque-latin-standard-normal.woff2?v=1796278694" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="comun/fuentes/jetbrains-mono-latin-wght-normal.woff2?v=1796278694" as="font" type="font/woff2" crossorigin>
 </head>
-<body class="v3" data-fx="aparecer capas filamento tilt imprimir flota">
+<body class="v3 v4" data-fx="aparecer capas filamento tilt imprimir flota">
 <header class="header">
   <nav class="nav">
     <a class="logo" href="#"><span class="logo-cubo" aria-hidden="true"></span><span data-marca>Nacho 3D</span></a>
@@ -59,11 +71,16 @@
 
 <section class="seccion" id="como">
   <div class="tit"><p class="etq">// cómo funciona</p><h2>Tres pasos <span class="titila">y listo</span></h2></div>
-  <div class="niveles">
-  <article><p class="lvl">LVL 1</p><h3>Elegí</h3><p>Algo del catálogo, o mandanos una foto de lo que querés.</p></article>
-  <article><p class="lvl">LVL 2</p><h3>Imprimimos</h3><p>Capa por capa, en PLA, PETG o resina. Pintado a mano si querés.</p></article>
-  <article><p class="lvl">LVL 3</p><h3>Te llega</h3><p>Retiro o envío. Lo que está listo sale en el día; lo demás, en 3 a 7 días.</p></article>
-</div>
+  <div class="mapa" data-mapa>
+    <div class="mapa-camino" aria-hidden="true"><i class="mapa-relleno"></i></div>
+    <div class="meta" aria-hidden="true"><i class="meta-bandera"></i></div>
+    <span class="mapa-heroe" aria-hidden="true"></span>
+    <ol class="mapa-niveles">
+      <li class="nivel"><span class="nodo" aria-hidden="true">1</span><p class="lvl">LVL 1</p><h3>Elegí</h3><p>Algo del catálogo, o mandanos una foto de lo que querés.</p></li>
+      <li class="nivel"><span class="nodo" aria-hidden="true">2</span><p class="lvl">LVL 2</p><h3>Imprimimos</h3><p>Capa por capa, en PLA, PETG o resina. Pintado a mano si querés.</p></li>
+      <li class="nivel"><span class="nodo" aria-hidden="true">3</span><p class="lvl">LVL 3</p><h3>Te llega</h3><p>Retiro o envío. Lo que está listo sale en el día; lo demás, en 3 a 7 días.</p></li>
+    </ol>
+  </div>
 </section>
 
 <section class="aventura auto" id="a-medida" aria-label="Cotizador a medida: tu pieza crece según el tamaño">
@@ -86,7 +103,7 @@
 </section>
 
 <section class="porque" aria-label="Por qué Nacho 3D">
-  <div class="tit"><p class="etq">// por qué nacho 3d</p><h2>Hecho <span>con cuidado</span></h2></div>
+  <p class="etq porque-etq">// por qué nacho 3d</p>
   <ul>
     <li><img src="comun/img/ico-pincel.png" alt=""><h3>Pintado a mano</h3><p>O en gris, listo para que lo pintes vos.</p></li>
     <li><img src="comun/img/ico-camion.png" alt=""><h3>Envíos a todo el país</h3><p>Por correo. En CABA y GBA, también por moto.</p></li>
@@ -159,11 +176,12 @@
 
 <div class="flota flota-barra"><a class="btn" href="#catalogo">Ver catálogo</a><a class="btn btn-wa" data-wa target="_blank" rel="noopener">WhatsApp</a></div>
 <dialog id="ficha" class="ficha"><div class="ficha-caja"></div></dialog>
-<script src="comun/luces.js?v=1796278222"></script>
-<script src="comun/datos.js?v=1796278222"></script>
-<script src="comun/sprites.js?v=1796278222"></script>
-<script src="aventura.js?v=1796278222"></script>
-<script src="comun/app.js?v=1796278222"></script>
-<script src="fx.js?v=1796278222"></script>
+<script src="comun/luces.js?v=1796278694"></script>
+<script src="datos-v4.js?v=1796278694"></script>
+<script src="comun/sprites.js?v=1796278694"></script>
+<script src="aventura.js?v=1796278694"></script>
+<script src="comun/app.js?v=1796278694"></script>
+<script src="fx.js?v=1796278694"></script>
+<script src="v4.js?v=1796278694"></script>
 </body>
 </html>
