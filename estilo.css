@@ -1,6 +1,6 @@
-@font-face{font-family:Doto;src:url(comun/fuentes/doto-latin-wght-normal.woff2?v=1796271136) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Brico;src:url(comun/fuentes/bricolage-grotesque-latin-standard-normal.woff2?v=1796271136) format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:Mono;src:url(comun/fuentes/jetbrains-mono-latin-wght-normal.woff2?v=1796271136) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:Doto;src:url(comun/fuentes/doto-latin-wght-normal.woff2?v=1796271479) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Brico;src:url(comun/fuentes/bricolage-grotesque-latin-standard-normal.woff2?v=1796271479) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Mono;src:url(comun/fuentes/jetbrains-mono-latin-wght-normal.woff2?v=1796271479) format("woff2");font-weight:100 800;font-display:swap}
 :root{--fondo:#14112b;--panel:#1f1a42;--borde:#3a3170;--texto:#f1eeff;--suave:#b8b2e0;--rosa:#ff5ea8;--cian:#3df5ff;--amarillo:#ffc93c;--verde:#2fbf71}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -331,3 +331,10 @@ section,footer{scroll-margin-top:96px}
 @media (hover:none){.car-btn{width:32px;height:32px;font-size:20px}}
 .car-puntos{bottom:8px;margin:0 auto;width:max-content;padding:5px 8px;border-radius:8px;background:rgba(20,17,43,.6)}
 .ficha-foto.con-foto .ficha-nota{padding:0 14px;text-align:center}
+
+/* ===== v10: interruptor fotos reales / pixel art ===== */
+.modo-switch{display:inline-flex;gap:0;margin:0 0 16px;padding:4px;border:2px solid var(--borde);border-radius:12px;background:var(--panel)}
+.modo-btn{border:0;background:transparent;color:var(--suave);font:700 14px/1 Mono,monospace;padding:10px 16px;border-radius:8px;cursor:pointer}
+.modo-btn:hover{color:var(--texto)}
+.modo-btn.on{background:var(--cian);color:var(--fondo)}
+.modo-switch{display:flex;width:max-content;margin:0 auto 16px}

@@ -15,3 +15,5 @@
 - **Soporte joystick**: imagen que pasó Matías (cráneo de Cubone, Pokémon; autor desconocido). Solo demo: reemplazar.
 - **A medida**: "Ultimaker2_Bild02" de Creative Tools (Flickr, CC BY 2.0).
 - Todas las fotos del catálogo: sujeto recortado con Vision de macOS (herramientas/recortar.swift) y puesto sobre el fondo común de la página (herramientas/estudio.py). Recortes en herramientas/fuentes/recortes.
+- Recorte fino v2 (herramientas/suavizar.py): imagen agrandada a 1800 px, recorte con Vision, borde achicado 3 px para sacar el halo del fondo viejo, color del borde tomado del interior de la figura y borde suavizado.
+- Interruptor "Fotos reales / Pixel art": en modo pixel se ven las tarjetas originales (Kaito, Ent, guerrero Dark Elf, corazón, joystick, impresora).

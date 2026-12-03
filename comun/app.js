@@ -22,9 +22,12 @@ const carrusel = (fotos, nombre, clase) => {
   caja.append(pista, flecha("prev", "‹", -1), flecha("next", "›", 1), puntos); return caja;
 };
 
+// modo de imágenes del catálogo: "real" (fotos) o "pixel" (dibujos pixel art)
+let modoImg = "real";
+const usaFoto = (p) => modoImg === "real" && !!(p.foto || (p.fotos && p.fotos.length));
 const imagen = (p, clase) => {
-  if (p.fotos && p.fotos.length) return carrusel(p.fotos, p.nombre, clase);
-  if (p.foto) { const i = document.createElement("img"); i.src = p.foto; i.alt = p.nombre; i.loading = "lazy"; i.className = clase; return i; }
+  if (modoImg === "real" && p.fotos && p.fotos.length) return carrusel(p.fotos, p.nombre, clase);
+  if (usaFoto(p)) { const i = document.createElement("img"); i.src = p.foto; i.alt = p.nombre; i.loading = "lazy"; i.className = clase; return i; }
   if (p.arte) { const i = document.createElement("img"); i.src = p.arte; i.alt = p.nombre; i.loading = "lazy"; i.className = clase + " arte"; return i; }
   if (!p.foto) return sprite(p.sprite);
   const i = document.createElement("img"); i.src = p.foto; i.alt = p.nombre; i.loading = "lazy"; i.className = clase; return i;
@@ -42,6 +45,20 @@ document.querySelectorAll("[data-red]").forEach((a) => { const u = REDES[a.datas
 // ---------- catálogo + filtros
 const grilla = $("#grilla"), filtros = $("#filtros");
 let filtro = "todo";
+// interruptor Fotos reales / Pixel art (arriba de los filtros)
+{
+  const sw = el("div", "modo-switch"); sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "Cómo ver el catálogo");
+  [["real", "📷 Fotos reales"], ["pixel", "👾 Pixel art"]].forEach(([m, txt]) => {
+    const b = el("button", "modo-btn" + (m === modoImg ? " on" : ""), txt); b.type = "button"; b.setAttribute("aria-pressed", String(m === modoImg));
+    b.addEventListener("click", () => {
+      if (modoImg === m) return; modoImg = m;
+      sw.querySelectorAll(".modo-btn").forEach((x) => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on)); });
+      pintarCatalogo();
+    });
+    sw.appendChild(b);
+  });
+  document.getElementById("filtros").before(sw);
+}
 function pintarCatalogo() {
   grilla.replaceChildren();
   PRODUCTOS.filter((p) => filtro === "todo" || p.cat.includes(filtro)).forEach((p, i) => {
@@ -76,8 +93,8 @@ const ficha = $("#ficha");
 function abrirFicha(p) {
   const caja = $(".ficha-caja", ficha); caja.replaceChildren();
   const cerrar = el("button", "ficha-cerrar", "✕"); cerrar.type = "button"; cerrar.setAttribute("aria-label", "Cerrar"); cerrar.addEventListener("click", () => ficha.close());
-  const foto = el("div", "ficha-foto" + (p.foto || p.fotos ? " con-foto" : "")); foto.appendChild(imagen(p, "foto-real"));
-  if (p.foto || p.fotos) foto.appendChild(el("p", "ficha-nota", "Fotos de referencia" + (p.credito ? " · " + p.credito.replace(/^Fotos?: /, "") : "")));
+  const foto = el("div", "ficha-foto" + (usaFoto(p) ? " con-foto" : "")); foto.appendChild(imagen(p, "foto-real"));
+  if (usaFoto(p)) foto.appendChild(el("p", "ficha-nota", "Fotos de referencia" + (p.credito ? " · " + p.credito.replace(/^Fotos?: /, "") : "")));
   const info = el("div", "ficha-info");
   info.appendChild(el("span", "badge " + p.stock, p.stock === "listo" ? "Listo para entregar" : "Se imprime a pedido"));
   info.appendChild(el("h3", "ficha-nombre", p.nombre));
