@@ -8,7 +8,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Nacho 3D · Impresiones 3D gamer, anime y a pedido</title>
 <meta name="description" content="Figuras, llaveros, decoración y regalos impresos en 3D. Del catálogo o a pedido, con ficha técnica y precio por tamaño.">
-<link rel="stylesheet" href="estilo.css?v=1796265570">
+<link rel="stylesheet" href="estilo.css?v=1796265822">
 </head>
 <body>
 <header class="header">
@@ -44,33 +44,23 @@
   <div class="grilla" id="grilla"></div>
 </section>
 
-<section class="aventura auto" id="aventura" aria-label="Tu pieza crece según el tamaño que elijas">
-  <div class="av-hud">
-    <span class="av-vidas"></span>
-    <p class="av-titulo">¡Tu pieza sube de nivel!</p>
-    <span class="av-datos"><span class="av-dato">ALT <b id="av-cm">15 cm</b></span><span class="av-dato"><i class="av-moneda"></i><b id="av-precio">$22.000</b></span></span>
-  </div>
+<section class="aventura auto" id="a-medida" aria-label="Cotizador a medida: tu pieza crece según el tamaño">
   <div class="av-items" aria-hidden="true"></div>
-  <div class="av-heroe" aria-hidden="true"></div>
-  <p class="av-ayuda">▼ Mové la barrita y mirá cómo crece ▼</p>
-  <div class="av-suelo" aria-hidden="true"></div>
-</section>
-
-<section class="seccion seccion-cot" id="a-medida">
-  <div class="cotizador" id="cotizador">
-    <div>
-      <p class="etq">// a medida</p>
+  <div class="av-cont">
+    <div class="av-escena" aria-hidden="true"><div class="av-pino p1"></div><div class="av-heroe"></div><div class="av-cofre"></div><div class="av-pino p2"></div></div>
+    <div class="menu av-panel" id="cotizador">
+      <div class="av-top"><p class="etq">// a medida</p><span class="av-vidas"></span></div>
       <h2>¿Cuánto sale<br>tu <span>pieza?</span></h2>
-      <p>Mové la barra y te damos un estimado. El precio final lo confirmamos cuando vemos la imagen.</p>
-    </div>
-    <div class="menu">
+      <p class="av-texto">Mové la barrita y mirá cómo crece. El precio final lo confirmamos al ver tu imagen.</p>
       <label>Altura <b id="q-cm">15 cm</b><input id="q-altura" type="range" min="5" max="40" step="1" value="15"></label>
-      <label>Material<select id="q-material"><option value="pla">PLA (resistente, económico)</option><option value="resina">Resina (más detalle, hasta 25 cm)</option></select></label>
-      <label class="check"><input id="q-pintado" type="checkbox"> Pintado a mano</label>
-      <p class="estimado">Estimado <b id="q-precio">$22.000</b></p>
-      <a class="btn btn-wa" id="q-pedir" target="_blank" rel="noopener">Pedir con este estimado</a>
+      <div class="av-fila"><label>Material<select id="q-material"><option value="pla">PLA (económico)</option><option value="resina">Resina (hasta 25 cm)</option></select></label>
+      <label class="check"><input id="q-pintado" type="checkbox"> Pintado a mano</label></div>
+      <div class="av-fila av-pie"><p class="estimado">Estimado <b id="q-precio">$22.000</b></p>
+      <a class="btn btn-wa" id="q-pedir" target="_blank" rel="noopener">Pedir por WhatsApp</a></div>
     </div>
   </div>
+  <p class="av-ayuda">★ Tu pieza sube de nivel ★</p>
+  <div class="av-suelo" aria-hidden="true"></div>
 </section>
 
 <section class="seccion" id="contacto">
@@ -117,11 +107,11 @@
 </footer>
 
 <dialog id="ficha" class="ficha"><div class="ficha-caja"></div></dialog>
-<script src="comun/luces.js?v=1796265570"></script>
-<script src="banner.js?v=1796265570"></script>
-<script src="comun/datos.js?v=1796265570"></script>
-<script src="comun/sprites.js?v=1796265570"></script>
-<script src="aventura.js?v=1796265570"></script>
-<script src="comun/app.js?v=1796265570"></script>
+<script src="comun/luces.js?v=1796265822"></script>
+<script src="banner.js?v=1796265822"></script>
+<script src="comun/datos.js?v=1796265822"></script>
+<script src="comun/sprites.js?v=1796265822"></script>
+<script src="aventura.js?v=1796265822"></script>
+<script src="comun/app.js?v=1796265822"></script>
 </body>
 </html>

@@ -2,6 +2,10 @@
 const SVG = "http://www.w3.org/2000/svg";
 
 const SPRITES = {
+  heroe2: { pal: { o: "#1d1b3a", h: "#6b3e1f", H: "#8f5a2f", s: "#ffd9b8", S: "#e8b48f", e: "#1d1b3a", w: "#ffffff", t: "#3d6bff", T: "#2a4bc4", c: "#c1121f", b: "#6b4423", g: "#ffc93c", p: "#efe6d2", k: "#5a3a22", m: "#eef3fb", M: "#a9b4d6", y: "#ffc93c", r: "#b5651d", R: "#c0c8dc", x: "#ffc93c" }, px: [
+    "....................m...", "...................mMm..", "...................mMm..", "......oooooo.......mMm..", ".....ohHHHHho......mMm..", "....ohHHHHHHho.....mMm..", "....ohhhhhhhho.....mMm..", "....ohssssssho.....mMm..", "....oswessweso.....mMm..", "....osssssssso.....mMm..", "....osssSSssso.....mMm..", ".....oSSSSSSo....yyyyy..", "...coottttttoo....sys...", "..ccottttttttoo..ss.....", ".RRRR.otttTTtttoss......", "RrrrrRotttTTttto.......", "RrxxrRobbbgbbbbo........", "RrxxrRotttTTttto........", "RrrxrRottttttttto.......", ".RrrR.oTTTTTTTTo........", "..RR..oppo..oppo........", "......oppo..oppo........", "......oppo..oppo........", ".....okkko..okkko.......", ".....ooooo..ooooo......."] },
+  cofre: { pal: { o: "#3a2410", Y: "#ffc93c", y: "#c98a12", r: "#9c5a24", g: "#fff3c4", G: "#e0a91a" }, px: [
+    "................", "................", "...oooooooooo...", "..oYyyyyyyyyYo..", "..oyrrrrrrrryo..", "..oyrrrrrrrryo..", "..oYYYYgGYYYYo..", "..oyrrrgGrrryo..", "..oyrrrrrrrryo..", "..oyrrrrrrrryo..", "..oYyyyyyyyyYo..", "...oooooooooo...", "................", "................", "................", "................"] },
   heroe: { pal: { W: "#e8eef8", R: "#e63946", H: "#7a4a2a", S: "#ffd9b8", E: "#1d1b3a", K: "#ffc93c", O: "#c0c8dc", D: "#ff9f1c", T: "#3d6bff", L: "#8a5a3b", P: "#e8e0d0", B: "#5a3a22" }, px: [
     "...........W....", "....RRRRR..W....", "...HHHHHHR.W....", "...HSSSSH..W....", "...SESSES.KKK...", "...SSSSSS..S....",
     "..OTTTTTTTTS....", ".ODOTTLTTT......", ".ODDOTTTTT......", ".ODDOLLLLL......", ".ODOTTTTTT......", "..O.TT..TT......",
@@ -64,12 +68,13 @@ const SPRITES = {
     "..BBBBBBBBBBBB..", "................", "................", "................"] },
 };
 
+SPRITES.arbolito = { pal: { G: "#2a9d55", g: "#3fbf6b", T: "#8a5a3b" }, px: ["......GG......", ".....GggG.....", "....GgggGG....", "...GgggGGGG...", "....GgGGGG....", "...GgggGGGGG..", "..GgggGGGGGGG.", "...GGGGGGGGG..", "..GggGGGGGGGG.", ".GgggGGGGGGGGG", "GGGGGGGGGGGGGG", "......TT......", "......TT......"] };
 SPRITES.vida = { pal: SPRITES.corazon.pal, px: ["................", "................", "................", "................"].concat(SPRITES.corazon.px.slice(4)) };
 
 function sprite(nombre, clase = "sprite") {
   const s = SPRITES[nombre];
   const svg = document.createElementNS(SVG, "svg");
-  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("viewBox", `0 0 ${Math.max(...s.px.map((f) => f.length))} ${s.px.length}`);
   svg.setAttribute("class", clase);
   svg.setAttribute("shape-rendering", "crispEdges");
   svg.setAttribute("aria-hidden", "true");

@@ -98,11 +98,11 @@ if (cot) {
     if (mat.value === "resina" && +alt.value > 25) alt.value = 25;
     const v = estimar(+alt.value, mat.value, pin.checked);
     cm.textContent = alt.value + " cm"; out.textContent = pesos(v);
-    const av = $("#aventura");
-    if (av) { $("#av-cm").textContent = alt.value + " cm"; $("#av-precio").textContent = pesos(v); av.style.setProperty("--esc", (0.5 + (alt.value - 5) / 35 * 1.1).toFixed(3)); }
+    const av = $(".aventura");
+    if (av) { av.style.setProperty("--esc", (0.5 + (alt.value - 5) / 35 * 1.1).toFixed(3)); }
     btn.href = wa(`Hola ${MARCA.nombre}! Quiero una pieza a pedido de ${alt.value} cm en ${mat.value === "resina" ? "resina" : "PLA"}${pin.checked ? ", pintada" : ""}. Estimado web: ${pesos(v)}. Te paso la imagen:`);
   };
-  [alt, mat, pin].forEach((n) => n.addEventListener("input", () => { $("#aventura")?.classList.remove("auto"); calc(); })); calc();
+  [alt, mat, pin].forEach((n) => n.addEventListener("input", () => { $(".aventura")?.classList.remove("auto"); calc(); })); calc();
 }
 
 // ---------- contacto: arma el mensaje y lo manda por WhatsApp o por mail (luego: formulario que llega directo al mail)
