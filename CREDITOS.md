@@ -12,3 +12,4 @@
 - **Figuras anime**: imagen de referencia que pasó Matías (Itachi, Naruto; autor desconocido). Solo demo: reemplazar.
 - **Criaturas**: imagen que pasó Matías. Confirmar origen antes de la web real.
 - **Llaveros**: imagen que pasó Matías (Pokémon, Nintendo/The Pokémon Company; autor desconocido). Solo demo: reemplazar.
+- **Soporte joystick**: imagen que pasó Matías (cráneo de Cubone, Pokémon; autor desconocido). Solo demo: reemplazar.
