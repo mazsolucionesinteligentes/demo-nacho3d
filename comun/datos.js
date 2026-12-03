@@ -18,7 +18,7 @@ const CATEGORIAS = [
 // stock: "listo" = ya impreso, sale en el día · "pedido" = se imprime cuando lo pedís
 // foto: ruta a la foto real (ej. "../fotos/figuras.webp"); si está vacía se muestra el dibujo pixel.
 const PRODUCTOS = [
-  { id: "figuras-anime", nombre: "Figuras anime", cat: ["anime"], foto: "", sprite: "figura", stock: "pedido",
+  { id: "figuras-anime", nombre: "Figuras anime", cat: ["anime"], foto: "", arte: "comun/img/figura-anime.png", sprite: "figura", stock: "pedido",
     desc: "Tu personaje favorito impreso en resina, con mucho detalle. Mandanos la imagen y lo hacemos.",
     material: "Resina 8K o PLA", terminacion: "Gris para pintar o pintada a mano", tiempo: "2 a 4 días",
     tamanos: [["10 cm", 16000], ["15 cm", 24000], ["20 cm", 36000], ["30 cm", 62000]] },
