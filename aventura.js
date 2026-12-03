@@ -20,7 +20,7 @@
     r(0, 48, W, 8, "#2b6e4a"); for (let x = 0; x < W; x += 3) r(x, 46 + Math.floor(rn() * 2), 2, 3, "#358a55");
     sec.prepend(svg);
 
-    const heroe = sec.querySelector(".av-heroe"); { const h = document.createElement("img"); h.src = "comun/img/heroe-elfa.png?v=1796270812"; h.alt = ""; h.className = "av-sprite arte"; heroe.appendChild(h); }
+    const heroe = sec.querySelector(".av-heroe"); { const h = document.createElement("img"); h.src = "comun/img/heroe-elfa.png?v=1796271056"; h.alt = ""; h.className = "av-sprite arte"; heroe.appendChild(h); }
     sec.querySelector(".av-cofre").appendChild(sprite("cofre", "av-cofre-s"));
     sec.querySelectorAll(".av-pino").forEach((p) => { p.appendChild(sprite("hongo", "av-pino-s")); p.appendChild(sprite("hongo", "av-pino-s chico")); });
     for (let k = 0; k < 22; k++) { const l = document.createElement("span"); l.className = "luciernaga"; l.style.setProperty("--x", Math.random() * 100 + "%"); l.style.setProperty("--y", 8 + Math.random() * 70 + "%"); l.style.setProperty("--d", -Math.random() * 4 + "s"); sec.querySelector(".av-items").appendChild(l); }

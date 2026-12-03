@@ -13,3 +13,5 @@
 - **Criaturas**: imagen que pasó Matías. Confirmar origen antes de la web real.
 - **Llaveros**: imagen que pasó Matías (Pokémon, Nintendo/The Pokémon Company; autor desconocido). Solo demo: reemplazar.
 - **Soporte joystick**: imagen que pasó Matías (cráneo de Cubone, Pokémon; autor desconocido). Solo demo: reemplazar.
+- **A medida**: "Ultimaker2_Bild02" de Creative Tools (Flickr, CC BY 2.0).
+- Todas las fotos del catálogo: sujeto recortado con Vision de macOS (herramientas/recortar.swift) y puesto sobre el fondo común de la página (herramientas/estudio.py). Recortes en herramientas/fuentes/recortes.
