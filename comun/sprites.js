@@ -2,6 +2,26 @@
 const SVG = "http://www.w3.org/2000/svg";
 
 const SPRITES = {
+  heroe: { pal: { W: "#e8eef8", R: "#e63946", H: "#7a4a2a", S: "#ffd9b8", E: "#1d1b3a", K: "#ffc93c", O: "#c0c8dc", D: "#ff9f1c", T: "#3d6bff", L: "#8a5a3b", P: "#e8e0d0", B: "#5a3a22" }, px: [
+    "...........W....", "....RRRRR..W....", "...HHHHHHR.W....", "...HSSSSH..W....", "...SESSES.KKK...", "...SSSSSS..S....",
+    "..OTTTTTTTTS....", ".ODOTTLTTT......", ".ODDOTTTTT......", ".ODDOLLLLL......", ".ODOTTTTTT......", "..O.TT..TT......",
+    "....PP..PP......", "....PP..PP......", "...BBB..BBB.....", "................"] },
+  moneda: { pal: { Y: "#ffc93c", y: "#c98a12", W: "#fff3c4" }, px: [
+    "................", ".....YYYYYY.....", "....YYWYYYYY....", "...YYWYYYyYYY...", "...YWYYYyYYYY...", "...YWYYYyYYYY...",
+    "...YWYYYyYYYY...", "...YWYYYyYYYY...", "...YYYYYyYYYY...", "...YYYYYyYYYY...", "...YYYYYYYYYY...", "....YYYYYYYY....",
+    ".....YYYYYY.....", "................", "................", "................"] },
+  gema: { pal: { C: "#3df5ff", c: "#1aa8c4", W: "#e8ffff" }, px: [
+    "................", "................", "................", ".....CCCCCC.....", "....CWCCCCcC....", "...CWCCCCCCcC...",
+    "...cccccccccc...", "....cCCCCCCc....", ".....cCCCCc.....", "......cCCc......", ".......cc.......", "................",
+    "................", "................", "................", "................"] },
+  pocion: { pal: { B: "#8a5a3b", W: "#e8eef8", P: "#ff5ea8", p: "#ffd1e8" }, px: [
+    "................", "................", ".......BB.......", "......WWWW......", ".......WW.......", ".....WWWWWW.....",
+    "....WPPPPPPW....", "...WPpPPPPPPW...", "...WPPPPPPPPW...", "...WPPPPPPPPW...", "....WPPPPPPW....", ".....WWWWWW.....",
+    "................", "................", "................", "................"] },
+  estrella: { pal: { Y: "#ffe066" }, px: [
+    "................", "................", ".......Y........", "......YYY.......", "......YYY.......", "..YYYYYYYYYYY...",
+    "...YYYYYYYYY....", "....YYYYYYY.....", "....YYYYYYY.....", "...YYYY.YYYY....", "...YYY...YYY....", "..YY.......YY...",
+    "................", "................", "................", "................"] },
   mini: { pal: { R: "#e63946", A: "#c0c8dc", D: "#5b6280", W: "#e8eef8", K: "#ffc93c", b: "#4a4e6e", B: "#2b2d42" }, px: [
     "......RR........", ".....AAAA......W", ".....ADDA.....W.", ".....AAAA....W..", "....AAAAAA.KW...", "...AAAAAAAAK....",
     "...A.AAAA.A.....", "...A.AAAA.......", ".....DDDD.......", ".....A..A.......", ".....A..A.......", "....DD..DD......",
@@ -43,6 +63,8 @@ const SPRITES = {
     ".....SSSSSS...P.", "......SSSS......", "...SSSSSSSSSS...", "..SSSSSSSSSSSS..", "..SSSSSSSSSSSS..", "..BBBBBBBBBBBB..",
     "..BBBBBBBBBBBB..", "................", "................", "................"] },
 };
+
+SPRITES.vida = { pal: SPRITES.corazon.pal, px: ["................", "................", "................", "................"].concat(SPRITES.corazon.px.slice(4)) };
 
 function sprite(nombre, clase = "sprite") {
   const s = SPRITES[nombre];

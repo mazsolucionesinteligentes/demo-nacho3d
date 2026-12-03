@@ -3,8 +3,9 @@ const MARCA = {
   nombre: "Nacho 3D",                 // nombre provisorio
   whatsapp: "5491100000000",          // provisorio: va el WhatsApp del cliente
   mail: "hola@nacho3d.com.ar",        // provisorio
-  instagram: "nacho3d",
-  mercadolibre: "",                   // link a la tienda de Mercado Libre (cuando lo pase)
+  instagram: "nacho3d",               // provisorio
+  tiktok: "nacho3d",                  // provisorio
+  mercadolibre: "https://www.mercadolibre.com.ar/", // PROVISORIO: va el link de su tienda de Mercado Libre
 };
 
 const CATEGORIAS = [
