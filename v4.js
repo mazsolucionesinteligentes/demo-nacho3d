@@ -1,23 +1,37 @@
-// v4 · pulida: el héroe recorre el mapa de niveles a medida que bajás; cada nivel se "prende" al llegar.
-// Atado al scroll (nunca en loop). Con "reducir movimiento" se ve todo prendido y quieto.
+// v4 · pulida: Capi (la mascota) camina por el mapa de niveles a medida que bajás; cada nivel se "prende" al llegar.
+// Los cuadros de la caminata avanzan con el scroll (si no scrolleás, se queda quieto). Mira hacia donde va.
+// Al llegar al nivel 3 festeja. Con "reducir movimiento": todo prendido y Capi quieto en la meta.
 {
 const mapa = document.querySelector("[data-mapa]");
 if (mapa) {
+  const capi = mapa.querySelector(".mapa-heroe");
   const niveles = [...mapa.querySelectorAll(".nivel")];
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let pendiente = false, ultimo = -1, t = 0;
+  const PASO = 22;                      // px de scroll por cuadro de caminata (más = camina más lento)
+  let pendiente = false, ultimoY = scrollY, recorrido = 0, frena = 0, ultimaM = -1;
+  const cuadro = (n) => capi.style.setProperty("--f", n);
   const medir = () => {
     pendiente = false;
     const r = mapa.getBoundingClientRect(), vh = innerHeight;
-    // empieza cuando el mapa asoma por abajo (85 % de la pantalla) y termina cuando su final llega al 55 %
     let m = quieto ? 1 : (vh * .85 - r.top) / (r.height + vh * .3);
     m = Math.min(1, Math.max(0, m));
     mapa.style.setProperty("--m", m.toFixed(4));
     niveles.forEach((n, i) => n.classList.toggle("on", m >= i / (niveles.length - 1) - .02));
-    if (!quieto && Math.abs(m - ultimo) > .01 && m > 0 && m < 1) {       // pasito al moverse
-      mapa.classList.add("camina"); clearTimeout(t); t = setTimeout(() => mapa.classList.remove("camina"), 320);
+
+    const dy = scrollY - ultimoY; ultimoY = scrollY;
+    if (m >= .98) {                                         // llegó: festeja una vez
+      cuadro(5); capi.classList.remove("izq");
+      if (ultimaM < .98) mapa.classList.add("llego");
+    } else {
+      mapa.classList.remove("llego");
+      if (!quieto && m > 0 && dy !== 0) {                 // camina: un cuadro cada PASO px
+        capi.classList.toggle("izq", dy < 0);
+        recorrido += Math.abs(dy);
+        cuadro(Math.floor(recorrido / PASO) % 4);
+        clearTimeout(frena); frena = setTimeout(() => { if (ultimaM < .98) cuadro(4); }, 160);
+      } else if (dy === 0) cuadro(4);
     }
-    ultimo = m;
+    ultimaM = m;
   };
   addEventListener("scroll", () => { if (!pendiente) { pendiente = true; requestAnimationFrame(medir); } }, { passive: true });
   addEventListener("resize", medir); medir();
