@@ -18,7 +18,7 @@ const CATEGORIAS = [
 // stock: "listo" = ya impreso, sale en el día · "pedido" = se imprime cuando lo pedís
 // foto: ruta a la foto real (ej. "../fotos/figuras.webp"); si está vacía se muestra el dibujo pixel.
 const PRODUCTOS = [
-  { id: "figuras-anime", nombre: "Figuras anime", cat: ["anime"], foto: "", arte: "comun/img/figura-anime.png", sprite: "figura", stock: "pedido",
+  { id: "figuras-anime", nombre: "Figuras anime", cat: ["anime"], foto: "", arte: "comun/img/figura-anime.png?v=1796267968", sprite: "figura", stock: "pedido",
     desc: "Tu personaje favorito impreso en resina, con mucho detalle. Mandanos la imagen y lo hacemos.",
     material: "Resina 8K o PLA", terminacion: "Gris para pintar o pintada a mano", tiempo: "2 a 4 días",
     tamanos: [["10 cm", 16000], ["15 cm", 24000], ["20 cm", 36000], ["30 cm", 62000]] },
@@ -26,7 +26,7 @@ const PRODUCTOS = [
     desc: "Ents, monstruos y bestias fantásticas para tu colección o tu mesa de juego. En gris o pintadas a mano.",
     material: "PLA Silk (brillo metalizado)", terminacion: "Color del filamento o pintada", tiempo: "8 a 14 horas",
     tamanos: [["15 cm", 9500], ["25 cm", 15000], ["40 cm", 26000]] },
-  { id: "miniaturas-rol", nombre: "Miniaturas de rol", cat: ["rol"], foto: "", arte: "comun/img/mini-barbaro.png", sprite: "mini", stock: "pedido",
+  { id: "miniaturas-rol", nombre: "Miniaturas de rol", cat: ["rol"], foto: "", arte: "comun/img/mini-barbaro.png?v=1796267968", sprite: "mini", stock: "pedido",
     desc: "Guerreros, bárbaros, monstruos y escenografía para wargames, Dungeons & Dragons y juegos de mesa. En escala 28 o 32 mm.",
     material: "Resina 8K", terminacion: "Gris para pintar o pintada a mano", tiempo: "1 a 3 días",
     tamanos: [["1 mini 28 mm", 4500], ["Pack x5", 19000], ["Monstruo grande", 14000]] },
