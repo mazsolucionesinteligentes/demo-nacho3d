@@ -4,7 +4,26 @@
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; };
 const wa = (texto) => `https://wa.me/${MARCA.whatsapp}?text=${encodeURIComponent(texto)}`;
+// carrusel deslizable (swipe en celu, flechas y puntos en compu, avance solo cada 4 s)
+const carrusel = (fotos, nombre, clase) => {
+  const caja = el("div", "carrusel"), pista = el("div", "car-pista"), puntos = el("div", "car-puntos");
+  fotos.forEach((src, i) => {
+    const im = document.createElement("img"); im.src = src; im.alt = `${nombre} ${i + 1}`; im.loading = "lazy"; im.className = clase; pista.appendChild(im);
+    const pt = el("button", "car-punto" + (i ? "" : " on")); pt.type = "button"; pt.setAttribute("aria-label", `Foto ${i + 1}`);
+    pt.addEventListener("click", () => ir(i)); puntos.appendChild(pt);
+  });
+  const ir = (i) => { const n = fotos.length; pista.scrollTo({ left: ((i % n + n) % n) * pista.clientWidth, behavior: "smooth" }); };
+  const actual = () => Math.round(pista.scrollLeft / Math.max(1, pista.clientWidth));
+  const flecha = (cls, txt, d) => { const b = el("button", "car-btn " + cls, txt); b.type = "button"; b.setAttribute("aria-label", d > 0 ? "Siguiente" : "Anterior"); b.addEventListener("click", () => ir(actual() + d)); return b; };
+  pista.addEventListener("scroll", () => { const a = actual(); puntos.querySelectorAll(".car-punto").forEach((x, i) => x.classList.toggle("on", i === a)); }, { passive: true });
+  let quieto = false; caja.addEventListener("pointerenter", () => { quieto = true; }); caja.addEventListener("pointerleave", () => { quieto = false; });
+  pista.addEventListener("touchstart", () => { quieto = true; }, { passive: true });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { if (!quieto && caja.isConnected && pista.clientWidth) ir(actual() + 1); }, 4000);
+  caja.append(pista, flecha("prev", "‹", -1), flecha("next", "›", 1), puntos); return caja;
+};
+
 const imagen = (p, clase) => {
+  if (p.fotos && p.fotos.length) return carrusel(p.fotos, p.nombre, clase);
   if (p.foto) { const i = document.createElement("img"); i.src = p.foto; i.alt = p.nombre; i.loading = "lazy"; i.className = clase; return i; }
   if (p.arte) { const i = document.createElement("img"); i.src = p.arte; i.alt = p.nombre; i.loading = "lazy"; i.className = clase + " arte"; return i; }
   if (!p.foto) return sprite(p.sprite);
@@ -57,8 +76,8 @@ const ficha = $("#ficha");
 function abrirFicha(p) {
   const caja = $(".ficha-caja", ficha); caja.replaceChildren();
   const cerrar = el("button", "ficha-cerrar", "✕"); cerrar.type = "button"; cerrar.setAttribute("aria-label", "Cerrar"); cerrar.addEventListener("click", () => ficha.close());
-  const foto = el("div", "ficha-foto" + (p.foto ? " con-foto" : "")); foto.appendChild(imagen(p, "foto-real"));
-  if (p.foto) foto.appendChild(el("p", "ficha-nota", "Foto de referencia" + (p.credito ? " · " + p.credito.replace(/^Foto: /, "") : "")));
+  const foto = el("div", "ficha-foto" + (p.foto || p.fotos ? " con-foto" : "")); foto.appendChild(imagen(p, "foto-real"));
+  if (p.foto || p.fotos) foto.appendChild(el("p", "ficha-nota", "Fotos de referencia" + (p.credito ? " · " + p.credito.replace(/^Fotos?: /, "") : "")));
   const info = el("div", "ficha-info");
   info.appendChild(el("span", "badge " + p.stock, p.stock === "listo" ? "Listo para entregar" : "Se imprime a pedido"));
   info.appendChild(el("h3", "ficha-nombre", p.nombre));

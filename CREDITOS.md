@@ -1,7 +1,13 @@
 # Créditos de arte
 
 - **Héroe del banner y miniatura de rol**: "Free Dark Elf Pixel Art" de CraftPix.net (https://craftpix.net/freebies/) — licencia freebie de CraftPix: uso comercial permitido, incluido como elemento de sitios web; sin atribución obligatoria. No se redistribuye el pack: solo los dos recortes usados, pixelados con herramientas/pixelar.py; la elfa además con la paleta de la página (herramientas/paleta_elfa.py).
-- **Figura anime (catálogo)**: "Anime Ki Vol. 2" de WsT (https://westudesign.itch.io/free-anime-ki-vol2-godot-wst) — gratis, uso comercial con aporte voluntario desde US$0, sin atribución obligatoria; no se redistribuye el pack. Personaje Kaito con ropa recoloreada y aura cian.
+- **Figura anime (catálogo)**: "Dark Ninja 32px" de zzzhen-z (https://zzzhen-z.itch.io/dark-ninja-2d-pixel-art-character-animation) — uso comercial permitido, sin atribución obligatoria, no redistribuir; agrandado con Scale2x, capa aclarada y borde violeta (herramientas/ninja.py).
+- **Figura anime anterior (ya no se usa)**: "Anime Ki Vol. 2" de WsT (https://westudesign.itch.io/free-anime-ki-vol2-godot-wst) — gratis, uso comercial con aporte voluntario desde US$0, sin atribución obligatoria; no se redistribuye el pack. Personaje Kaito con ropa recoloreada y aura cian.
 - **Ent (catálogo, "Criaturas")**: "Tiny RPG - Forest" de ansimuz (Luis Zuno) — https://opengameart.org/content/tiny-rpg-forest — licencia CC0.
 - Imágenes del catálogo: todas en lienzo de 64×64 generado con herramientas/tarjetas.py.
 - Resto de los dibujos pixel: originales de MAZ Soluciones Inteligentes.
+
+## Fotos (demo)
+- **Miniaturas de rol (carrusel)**: "Beastlord", "River Troll" y "Arachnarok Spider" de Tobias Bomm (Flickr, CC BY 2.0); "my other hobby ii" de Laenulfean (Flickr, CC BY-SA 2.0); "Ice Elemental family" de Benimoto (Flickr, CC BY 2.0). Recortadas cuadradas. Los modelos de Tobias Bomm son de Warhammer (Games Workshop): reemplazar por fotos propias antes de la web real.
+- **Figuras anime**: imagen de referencia que pasó Matías (Itachi, Naruto; autor desconocido). Solo demo: reemplazar.
+- **Criaturas**: imagen que pasó Matías. Confirmar origen antes de la web real.
