@@ -19,3 +19,5 @@
 - Interruptor "Fotos reales / Pixel art": en modo pixel se ven las tarjetas originales (Kaito, Ent, guerrero Dark Elf, corazón, joystick, impresora).
 - Escenas pixel de las tarjetas (planeta verde, bosque, mazmorra, llave sobre mesa, consola portátil genérica, plano): dibujadas a mano por código en herramientas/escenas.py, sin material de terceros.
 
+
+- `comun/img/kart-demo.png` (personaje en karting del mapa de niveles, versión pulida): imagen provista por Matías, **solo para la demo**. Es un personaje con derechos de terceros: reemplazar por una mascota propia antes de la web real.

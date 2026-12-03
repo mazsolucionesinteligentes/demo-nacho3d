@@ -1,5 +1,5 @@
-// v4 · pulida: el Dino (la mascota) camina por el mapa de niveles a medida que bajás; cada nivel se "prende" al llegar.
-// Los cuadros de la caminata avanzan con el scroll (si no scrolleás, se queda quieto). Mira hacia donde va.
+// v4 · pulida: el karting recorre por el mapa de niveles a medida que bajás; cada nivel se "prende" al llegar.
+// Avanza solo con el scroll (si no scrolleás, se queda quieto). Mira hacia donde va.
 // Al llegar al nivel 3 festeja. Con "reducir movimiento": todo prendido y el Dino quieto en la meta.
 {
 const mapa = document.querySelector("[data-mapa]");
@@ -20,7 +20,7 @@ if (mapa) {
 
     const dy = scrollY - ultimoY; ultimoY = scrollY;
     if (m >= .98) {                                         // llegó: festeja una vez
-      cuadro(5); capi.classList.remove("izq");
+      cuadro(5); capi.classList.remove("izq"); mapa.classList.remove("anda");
       if (ultimaM < .98) mapa.classList.add("llego");
     } else {
       mapa.classList.remove("llego");
@@ -28,7 +28,8 @@ if (mapa) {
         capi.classList.toggle("izq", dy < 0);
         recorrido += Math.abs(dy);
         cuadro(Math.floor(recorrido / PASO) % 4);
-        clearTimeout(frena); frena = setTimeout(() => { if (ultimaM < .98) cuadro(4); }, 160);
+        mapa.classList.add("anda");
+        clearTimeout(frena); frena = setTimeout(() => { mapa.classList.remove("anda"); if (ultimaM < .98) cuadro(4); }, 160);
       } else if (dy === 0) cuadro(4);
     }
     ultimaM = m;

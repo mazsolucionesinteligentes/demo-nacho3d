@@ -6,10 +6,12 @@
   background: repeating-linear-gradient(90deg, var(--borde) 0 12px, transparent 12px 20px) }
 .mapa-relleno { position: absolute; inset: 0 auto 0 0; width: calc(var(--m) * 100%);
   background: repeating-linear-gradient(90deg, var(--rosa) 0 12px, #ff8cc4 12px 20px); box-shadow: 0 0 12px rgba(255, 94, 168, .55) }
-/* Dino (mascota propia): tira de 6 cuadros de 32×30 px mostrada a 3x; --f = cuadro (lo pone v4.js según el scroll) */
-.mapa-heroe { position: absolute; top: -54px; left: calc(16.66% + var(--m) * 66.66%); width: 96px; height: 90px; translate: -50% 0; --f: 4;
-  background: url(comun/img/dino.png) calc(var(--f) * -96px) 0 / 576px 90px no-repeat; image-rendering: pixelated;
-  filter: drop-shadow(0 0 1px #f1eeff) drop-shadow(3px 3px 0 rgba(13, 11, 31, .8)); z-index: 2 }
+/* Karting (imagen provista por Matías, SOLO demo: reemplazar antes de la web real). Mostrado a 2x. */
+.mapa-heroe { position: absolute; top: -66px; left: calc(16.66% + var(--m) * 66.66%); width: 138px; height: 102px; translate: -50% 0;
+  background: url(comun/img/kart-demo.png) 0 0 / 100% 100% no-repeat; image-rendering: pixelated;
+  filter: drop-shadow(3px 3px 0 rgba(13, 11, 31, .8)); z-index: 2 }
+.mapa.anda .mapa-heroe { animation: bache .18s steps(2) infinite }
+@keyframes bache { 50% { translate: -50% -2px } }
 .mapa-heroe.izq { scale: -1 1 }
 .mapa.llego .mapa-heroe { animation: festejo .5s steps(3) }
 @keyframes festejo { 50% { translate: -50% -12px } }
@@ -31,8 +33,9 @@
     background: repeating-linear-gradient(180deg, var(--borde) 0 12px, transparent 12px 20px) }
   .mapa-relleno { inset: 0 0 auto 0; width: auto; height: calc(var(--m) * 100%);
     background: repeating-linear-gradient(180deg, var(--rosa) 0 12px, #ff8cc4 12px 20px) }
-  .mapa-heroe { left: 62px; top: calc(var(--m) * (100% - 150px)); translate: 0 0; width: 48px; height: 45px;
-    background-size: 288px 45px; background-position: calc(var(--f) * -48px) 0 }
+  .mapa-heroe { left: 44px; top: calc(var(--m) * (100% - 150px)); translate: 0 0; width: 69px; height: 51px; background-size: 100% 100%; background-position: 0 0 }
+  .mapa.anda .mapa-heroe { animation: bache-v .18s steps(2) infinite }
+  @keyframes bache-v { 50% { translate: 0 -2px } }
   .mapa-niveles { padding-left: 0 }
   .nivel { column-gap: 58px }
   .mapa.llego .mapa-heroe { animation: festejo-v .5s steps(3) }
