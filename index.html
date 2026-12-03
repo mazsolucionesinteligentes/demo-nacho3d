@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self' https://wa.me mailto:; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Nacho 3D · Impresiones 3D gamer, anime y a pedido</title>
+<meta name="description" content="Figuras, llaveros, decoración y regalos impresos en 3D. Del catálogo o a pedido, con ficha técnica y precio por tamaño.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="header">
+  <div class="luces" data-luces aria-hidden="true"></div>
+  <nav class="nav">
+    <a class="logo" href="#"><span class="logo-cubo" aria-hidden="true"><i class="gorro"></i></span><span data-marca>Nacho 3D</span></a>
+    <div class="nav-links"><a href="#catalogo">Catálogo</a><a href="#a-medida">A medida</a><a href="#contacto">Contacto</a></div>
+    <a class="btn btn-wa chico" data-wa target="_blank" rel="noopener">WhatsApp</a>
+  </nav>
+</header>
+
+<div class="nieve" data-nieve aria-hidden="true"></div>
+<section class="banner">
+  <div class="banner-txt">
+    <p class="press">▶ PRESS START</p>
+    <h1>Imprimimos<br>tus <span>personajes.</span></h1>
+    <p class="banner-sub">Figuras, criaturas, miniaturas de rol y regalos <b>gamer y anime</b>, impresos en 3D. Del catálogo o a medida.</p>
+    <div class="banner-btns"><a class="btn" href="#catalogo">Ver catálogo</a><a class="btn btn-sec" href="#a-medida">Pedir a medida</a></div>
+  </div>
+  <p class="promo">🎄 Felices fiestas · regalá algo único</p>
+</section>
+
+<section class="niveles">
+  <article><p class="lvl">LVL 1</p><h3>Elegí</h3><p>Del catálogo o mandanos una imagen de lo que querés.</p></article>
+  <article><p class="lvl">LVL 2</p><h3>Imprimimos</h3><p>Capa por capa, en PLA, PETG o resina. Pintado a mano si querés.</p></article>
+  <article><p class="lvl">LVL 3</p><h3>Te llega</h3><p>Retiro o envío. Lo listo sale en el día; lo a pedido, en 3 a 7 días.</p></article>
+</section>
+
+<section class="seccion" id="catalogo">
+  <div class="tit"><p class="etq">// inventario</p><h2>Catálogo</h2></div>
+  <div class="filtros" id="filtros"></div>
+  <div class="grilla" id="grilla"></div>
+</section>
+
+<section class="seccion" id="a-medida">
+  <div class="cotizador" id="cotizador">
+    <div>
+      <p class="etq">// a medida</p>
+      <h2>¿Cuánto sale<br>tu <span>pieza?</span></h2>
+      <p>Mové la barra y te damos un estimado. El precio final lo confirmamos cuando vemos la imagen.</p>
+    </div>
+    <div class="menu">
+      <label>Altura <b id="q-cm">15 cm</b><input id="q-altura" type="range" min="5" max="40" step="1" value="15"></label>
+      <label>Material<select id="q-material"><option value="pla">PLA (resistente, económico)</option><option value="resina">Resina (más detalle, hasta 25 cm)</option></select></label>
+      <label class="check"><input id="q-pintado" type="checkbox"> Pintado a mano</label>
+      <p class="estimado">Estimado <b id="q-precio">$22.000</b></p>
+      <a class="btn btn-wa" id="q-pedir" target="_blank" rel="noopener">Pedir con este estimado</a>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="contacto">
+  <div class="dialogo">
+    <p class="etq">// contacto</p>
+    <h2>¿Qué querés que imprimamos?</h2>
+    <form id="form-contacto" class="form" autocomplete="on">
+      <label>Tu nombre<input name="nombre" required maxlength="60"></label>
+      <label>Producto o idea<input id="c-producto" name="producto" maxlength="80" placeholder="Ej: figura de 20 cm pintada"></label>
+      <label class="ancho">Mensaje<textarea name="mensaje" rows="4" maxlength="800" placeholder="Contanos tamaño, colores y para cuándo lo necesitás"></textarea></label>
+      <label class="trampa" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>
+      <div class="ancho form-btns"><button class="btn btn-wa" type="submit" value="wa">Enviar por WhatsApp</button><button class="btn btn-sec" type="submit" value="mail">Enviar por mail</button></div>
+    </form>
+  </div>
+</section>
+
+<footer class="pie"><p><span data-marca>Nacho 3D</span> · Impresiones 3D</p><p>Hecho por MAZ Soluciones Inteligentes</p></footer>
+
+<dialog id="ficha" class="ficha"><div class="ficha-caja"></div></dialog>
+<script src="comun/luces.js"></script>
+<script src="banner.js"></script>
+<script src="comun/datos.js"></script>
+<script src="comun/sprites.js"></script>
+<script src="comun/app.js"></script>
+</body>
+</html>
