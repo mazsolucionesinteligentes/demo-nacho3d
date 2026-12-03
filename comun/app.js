@@ -5,6 +5,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; };
 const wa = (texto) => `https://wa.me/${MARCA.whatsapp}?text=${encodeURIComponent(texto)}`;
 const imagen = (p, clase) => {
+  if (p.arte) { const i = document.createElement("img"); i.src = p.arte; i.alt = p.nombre; i.loading = "lazy"; i.className = clase + " arte"; return i; }
   if (!p.foto) return sprite(p.sprite);
   const i = document.createElement("img"); i.src = p.foto; i.alt = p.nombre; i.loading = "lazy"; i.className = clase; return i;
 };
